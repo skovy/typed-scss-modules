@@ -64,6 +64,12 @@ The only required argument is the directory where all SCSS files are located. Ru
 
 Watch for files that get added or are changed and generate the corresponding type definitions.
 
+When generated type definitions live next to source files, pairing watch mode with `--updateStaleOnly` can avoid unnecessary writes that may wake up other watcher processes:
+
+```bash
+typed-scss-modules src --watch --updateStaleOnly
+```
+
 ### `--ignoreInitial`
 
 - **Type**: `boolean`
