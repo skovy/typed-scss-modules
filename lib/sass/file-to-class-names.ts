@@ -5,8 +5,9 @@ import {
   snakeCase,
 } from "change-case";
 import fs from "fs";
-import { Implementations, getImplementation } from "../implementations";
-import { Aliases, SASSImporterOptions, customImporters } from "./importer";
+import { Implementations } from "../implementations";
+import { compile } from "./compile";
+import { Aliases, SASSImporterOptions } from "./importer";
 import { sourceToClassNames } from "./source-to-class-names";
 
 export { Aliases };
@@ -54,8 +55,6 @@ export const fileToClassNames = async (
     importer,
   }: SASSOptions = {} as SASSOptions
 ) => {
-  const { renderSync } = getImplementation(implementation);
-
   const nameFormat = (
     typeof rawNameFormat === "string" ? [rawNameFormat] : rawNameFormat
   ) as NameFormat[];
@@ -67,14 +66,17 @@ export const fileToClassNames = async (
     : [nameFormatDefault];
 
   const data = fs.readFileSync(file).toString();
-  const result = renderSync({
+  const css = compile({
     file,
     data: additionalData ? `${additionalData}\n${data}` : data,
     includePaths,
-    importer: customImporters({ aliases, aliasPrefixes, importer }),
+    implementation,
+    aliases,
+    aliasPrefixes,
+    importer,
   });
 
-  const classNames = await sourceToClassNames(result.css, file);
+  const classNames = await sourceToClassNames(css, file);
   const transformers = nameFormats.map((item) => transformersMap[item]);
   const transformedClassNames = new Set<ClassName>([]);
   classNames.forEach((className: ClassName) => {
