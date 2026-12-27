@@ -1,0 +1,6 @@
+@use "shared";
+@use "~shared" as aliased;
+
+.entry {
+  color: red;
+}

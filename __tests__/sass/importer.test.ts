@@ -100,4 +100,13 @@ describe("#customImporters", () => {
     expect(importers[2]).toEqual(importer2);
     expect(importers[3]).toEqual(importer3);
   });
+
+  it("should reject importer objects, which the legacy API ignores", () => {
+    const importer = { findFileUrl: () => null };
+
+    expect(() => customImporters({ importer })).toThrow("requires sass 2");
+    expect(() => customImporters({ importer: [jest.fn(), importer] })).toThrow(
+      "requires sass 2"
+    );
+  });
 });

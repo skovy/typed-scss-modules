@@ -1,0 +1,6 @@
+@import "./nested/relative";
+@import "~sibling";
+
+.entry {
+  color: red;
+}
